@@ -13,8 +13,10 @@ turned into MP3 audio for listening practice. Overview and usage for people: `RE
 ## Text format (the script depends on it)
 - `🇯🇵 …` Japanese line, `🇩🇪 …` German line – every sentence line needs a marker (unmarked lines are skipped with a warning)
 - Pattern per sentence: JP, DE, JP, DE, JP; `---` between sentences (longer pause)
-- `#` title (pair JP + DE), `##` chapter (pair JP + DE) – **a new MP3 starts at each Japanese `##` heading**;
-  `#` headings never split, so chapters written as `#` all end up in one file
+- Headings: `#` or `##`, with or without marker, may be repeated (JP, DE, JP, DE, JP) – all fine.
+  **A new MP3 starts at each new chapter number in a Japanese heading** (`第3章 …` or `3. …`); title → chapter 1
+- Marking unmarked lines: Japanese characters → 🇯🇵, otherwise 🇩🇪 (NOT "Latin letters → DE": Japanese lines can
+  contain Latin typos such as `ドyer`)
 - `# 終わり` / `# Ende` at the end
 
 ## Rules

@@ -9,18 +9,20 @@ Lovecraft stories in simple Japanese with German translation – as text and as 
 | `shadow-over.innsmouth.txt` | 影がインスマスをおおう – Die Schatten über Innsmouth |
 | `cthulhus-ruf.txt` | クトゥルフの呼び声 – Cthulhus Ruf |
 | `berge-des-wahnsinns.txt` | 狂気の山脈 – Berge des Wahnsinns |
+| `farbe-aus-dem-all.txt` | Die Farbe aus dem All |
 
 ## Text format
 ```
 # 影がインスマスをおおう          ← title (Japanese + German line)
 # Die Schatten über Innsmouth
-## 1. インスマスへの旅            ← chapter: each one becomes its own MP3
+## 1. インスマスへの旅            ← chapter (第1章 … or 1. …): each one becomes its own MP3
 ## 1. Die Reise nach Innsmouth
 🇯🇵 ロバート・オルムステッドは若い男性です。
 🇩🇪 Robert Olmstead ist ein junger Mann.
 ---                              ← longer pause
 ```
 Each sentence is usually read JP, DE, JP, DE, JP. Lines without 🇯🇵 / 🇩🇪 are skipped.
+Headings may use `#` or `##`, with or without a marker; the chapter number decides where a new MP3 starts.
 
 ## Requirements
 Docker Desktop with WSL integration enabled for your distro (Settings → Resources → WSL Integration),

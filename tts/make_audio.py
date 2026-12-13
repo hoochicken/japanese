@@ -2,11 +2,12 @@
 """Turn a bilingual text (🇯🇵 / 🇩🇪 line markers) into MP3s: one per chapter + the whole book.
 
 Text format:
-  # Title / ## Chapter   heading (language detected by Japanese characters)
+  # / ## heading         (marker optional, language detected by Japanese characters)
   🇯🇵 …                  Japanese line
   🇩🇪 …                  German line
   ---                   longer pause
-A new file starts at each '##' heading; the '#' title belongs to the first chapter.
+A new file starts at each new chapter number in a Japanese heading (第3章 / 3.), whatever the
+heading level or how often it is repeated; the title belongs to the first chapter.
 Clips are cached in <out>/.cache, so repeated sentences and reruns cost nothing.
 """
 import asyncio
@@ -30,11 +31,12 @@ OUT_DIR = Path(os.environ.get("OUT_DIR", "audio"))
 
 JAPANESE = re.compile(r"[぀-ヿ㐀-鿿]")
 MARKERS = {"🇯🇵": "ja", "🇩🇪": "de"}
+CHAPTER = re.compile(r"(?:第\s*(\d+)\s*章|(\d+)\.)")   # 第3章 / 3.
 
 
 def parse(path):
     """Return chapters: list of (name, items); item = ('say', lang, text) or ('pause', seconds)."""
-    chapters, items, has_chapter = [], [], False
+    chapters, items, chapter = [], [], None
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
         if not line:
@@ -44,13 +46,15 @@ def parse(path):
             continue
         if line.startswith("#"):
             level = len(line) - len(line.lstrip("#"))
-            text = line.lstrip("#").strip()
+            text = line.lstrip("#").strip().removeprefix("🇯🇵").removeprefix("🇩🇪").strip()
             lang = "ja" if JAPANESE.search(text) else "de"
-            if level == 2 and lang == "ja" and has_chapter:   # next chapter → new file
-                chapters.append(items)
-                items = []
-            if level == 2:
-                has_chapter = True
+            number = CHAPTER.match(text) if lang == "ja" else None
+            if number:
+                key = number.group(1) or number.group(2)
+                if chapter is not None and key != chapter:   # next chapter → new file
+                    chapters.append(items)
+                    items = []
+                chapter = key
             items += [("say", lang, text), ("pause", PAUSE_LINE if lang == "ja" else PAUSE_CHAPTER)]
             continue
         for marker, lang in MARKERS.items():
