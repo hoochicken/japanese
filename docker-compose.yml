@@ -1,0 +1,20 @@
+# Audio from bilingual texts (🇯🇵 / 🇩🇪 line markers)
+#   docker compose build
+#   docker compose run --rm tts                              # all *.txt in this folder → audio/
+#   docker compose run --rm tts shadow-over.innsmouth.txt    # one text
+services:
+  tts:
+    build: .
+    image: japanese-tts
+    user: "${UID:-1000}:${GID:-1000}"   # MP3s belong to the host user, not root
+    volumes:
+      - ./:/work
+    environment:
+      VOICE_JA: "${VOICE_JA:-ja-JP-NanamiNeural}"   # alt: ja-JP-KeitaNeural
+      VOICE_DE: "${VOICE_DE:-de-DE-KatjaNeural}"    # alt: de-DE-ConradNeural
+      RATE_JA: "${RATE_JA:--10%}"                   # Japanese a bit slower
+      RATE_DE: "${RATE_DE:-+0%}"
+      PAUSE_LINE: "${PAUSE_LINE:-1.0}"              # seconds after each line
+      PAUSE_BLOCK: "${PAUSE_BLOCK:-2.0}"            # at ---
+      PAUSE_CHAPTER: "${PAUSE_CHAPTER:-3.0}"        # after a heading
+      OUT_DIR: "${OUT_DIR:-audio}"

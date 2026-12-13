@@ -1,0 +1,25 @@
+# CLAUDE.md – japanese
+
+Owner's Japanese learning project: Lovecraft stories retold in simple Japanese with a German translation,
+turned into MP3 audio for listening practice. Overview and usage for people: `README.md`.
+
+## Layout
+- `*.txt` – one story per file (text format below), file name = output name
+- `audio/<name>/` – generated MP3s (`<name>-01.mp3 …` per chapter, `<name>-complete.mp3`);
+  `audio/*.jpg` – cover images (owner's)
+- `audio/.cache/` – one clip per sentence/voice/speed (hash name); safe to delete, costs a re-download
+- `tts/make_audio.py` – parser + edge-tts + ffmpeg; `Dockerfile`, `docker-compose.yml` (service `tts`)
+
+## Text format (the script depends on it)
+- `🇯🇵 …` Japanese line, `🇩🇪 …` German line – every sentence line needs a marker (unmarked lines are skipped with a warning)
+- Pattern per sentence: JP, DE, JP, DE, JP; `---` between sentences (longer pause)
+- `#` title (pair JP + DE), `##` chapter (pair JP + DE) – **a new MP3 starts at each Japanese `##` heading**;
+  `#` headings never split, so chapters written as `#` all end up in one file
+- `# 終わり` / `# Ende` at the end
+
+## Rules
+- Tools only via docker compose (no host installs): `docker compose build`, `docker compose run --rm tts [file.txt]`
+- After changing `tts/` or `Dockerfile`: rebuild the image
+- Voices/speed/pauses: env in `docker-compose.yml` (defaults Nanami / Katja, JA -10 %, pauses 1 / 2 / 3 s)
+- edge-tts sends the text to Microsoft's online TTS service – fine for these stories, nothing private in `*.txt`
+- Docker runs through Docker Desktop's WSL integration; if `docker` is missing in WSL, ask the owner to enable it
