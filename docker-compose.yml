@@ -9,6 +9,7 @@ services:
     user: "${UID:-1000}:${GID:-1000}"   # MP3s belong to the host user, not root
     volumes:
       - ./:/work
+      - ./tts:/opt/tts:ro   # always the current script – no rebuild needed after changes in tts/
     environment:
       VOICE_JA: "${VOICE_JA:-ja-JP-NanamiNeural}"   # alt: ja-JP-KeitaNeural
       VOICE_DE: "${VOICE_DE:-de-DE-KatjaNeural}"    # alt: de-DE-ConradNeural

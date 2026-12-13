@@ -21,7 +21,7 @@ turned into MP3 audio for listening practice. Overview and usage for people: `RE
 
 ## Rules
 - Tools only via docker compose (no host installs): `docker compose build`, `docker compose run --rm tts [file.txt]`
-- After changing `tts/` or `Dockerfile`: rebuild the image
+- `tts/` is mounted into the container (always the current script); rebuild only after `Dockerfile` changes
 - Voices/speed/pauses: env in `docker-compose.yml` (defaults Nanami / Katja, JA -10 %, pauses 1 / 2 / 3 s)
 - edge-tts sends the text to Microsoft's online TTS service – fine for these stories, nothing private in `*.txt`
 - Docker runs through Docker Desktop's WSL integration; if `docker` is missing in WSL, ask the owner to enable it

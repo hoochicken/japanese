@@ -10,6 +10,7 @@ Lovecraft stories in simple Japanese with German translation – as text and as 
 | `cthulhus-ruf.txt` | クトゥルフの呼び声 – Cthulhus Ruf |
 | `berge-des-wahnsinns.txt` | 狂気の山脈 – Berge des Wahnsinns |
 | `farbe-aus-dem-all.txt` | Die Farbe aus dem All |
+| `herbert-west-der-wiedererwecker.txt` | ハーバート・ウェスト ― 蘇る者 – Herbert West, der Wiedererwecker |
 
 ## Text format
 ```
@@ -30,7 +31,7 @@ internet access (edge-tts uses Microsoft's online voices).
 
 ## Usage
 ```
-docker compose build                                   # once (and after changes to tts/ or Dockerfile)
+docker compose build                                   # once (and after changes to the Dockerfile)
 docker compose run --rm tts                            # all *.txt → audio/<name>/
 docker compose run --rm tts shadow-over.innsmouth.txt  # one story
 ```

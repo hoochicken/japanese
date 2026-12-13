@@ -1,0 +1,11 @@
+# TTS clip cache – rebuilt automatically, only speeds up reruns
+audio/.cache/
+
+# complete books = chapter files joined; too big for GitHub (100 MB limit), rebuild with docker compose run --rm tts
+audio/*/*-complete.mp3
+
+# temp list files from interrupted ffmpeg runs
+audio/*/*.txt
+
+# python
+__pycache__/
